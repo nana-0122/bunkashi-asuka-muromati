@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史 文化史 まとめノート</title>
+    <!-- Tailwind CSS CDNの読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォントを指定 */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f9; /* ベースのくすみカラー背景 */
+        }
+        /* カスタムカラーパレット（パステル調・くすみカラー） */
+        .color-faded-pink { background-color: #f2e1e9; } /* くすみピンク */
+        .color-faded-mint { background-color: #e2f2e7; } /* くすみミント */
+        .color-faded-lavender { background-color: #e6e3f2; } /* くすみラベンダー */
+        .color-faded-yellow { background-color: #fff8e1; } /* くすみイエロー */
+        .color-faded-peach { background-color: #fcece4; } /* くすみピーチ */
+        .color-quiz-green { background-color: #d1fae5; } /* クイズセクション用の明るい緑 */
+        
+        /* 画像を円形にクリップ */
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white; /* 白い縁取り */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 吹き出しスタイル */
+        .speech-bubble {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-left: 20px;
+        }
+
+        /* 吹き出しの三角部分（左向き） */
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 20px 10px 0;
+            border-color: transparent white transparent transparent;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* 赤シート風一問一答のスタイル */
+        .qa-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .qa-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 答えの文字を赤シートで隠す風のスタイル */
+        .answer-text {
+            color: #d84343; /* 答えの色（赤） */
+            transition: color 0.3s ease;
+        }
+
+        .hidden-text {
+            color: rgba(255, 255, 255, 0); /* 隠した状態（背景色と同化） */
+            text-shadow: 0 0 5px #d84343; /* 赤シートで浮き出るようなシャドウ */
+        }
+        
+        /* 共通テストクイズのスタイル */
+        .quiz-option {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        .quiz-option:hover {
+            background-color: #f0f0f0;
+        }
+        .quiz-option.correct {
+            background-color: #a7f3d0; /* 緑 */
+            border-color: #10b981;
+        }
+        .quiz-option.incorrect {
+            background-color: #fecaca; /* 赤 */
+            border-color: #ef4444;
+        }
+        .quiz-option.selected {
+            font-weight: bold;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* 青いリング */
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <!-- ヘッダー -->
+    <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-700 tracking-tight">日本史 文化史 まとめ</h1>
+        <p class="text-lg text-gray-500 mt-2">パステルカラーで学ぶ 飛鳥〜室町時代</p>
+    </header>
+
+    <!-- コンテンツセクション -->
+    <main class="max-w-6xl mx-auto space-y-12">
+        
+        <!-- 各文化のセクション (飛鳥文化) -->
+        <section id="asuka" class="color-faded-peach p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">飛鳥文化 (7世紀)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="flex items-start">
+                    <!-- 聖徳太子 -->
+                    <img src="https://i.postimg.cc/XNrmxKCP/IMG-5382.jpg" alt="聖徳太子" class="profile-image">
+                    <div class="flex-1 speech-bubble">
+                        <p class="text-gray-700">この時代（飛鳥時代）は、**仏教が公に伝えられ**、日本という国を形作る上で大きな転換期を迎えていたんだ。
+                        私が作った**十七条憲法**は、豪族たちが争わず、みんなが仲良くするためのルールなんだよ。**冠位十二階**は、家柄ではなく能力がある人が役職につけるようにしたものなんだ。これらを通じて、新しい中央集権国家の基盤を作ろうとしたんだよ。</p>
+                        <p class="text-sm text-gray-500 mt-2">— 聖徳太子</p>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 代表的な文化財</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **法隆寺**（現存する世界最古の木造建築）</li>
+                        <li>仏像: **釈迦三尊像**（鞍作鳥作）、**玉虫厨子**</li>
+                        <li>特徴: 大陸文化の影響を受けながら、日本で初めて仏教文化が花開いた。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 聖徳太子が定めた、役人の心構えを示したものは？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">十七条憲法</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 飛鳥文化の中心となった寺院は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">法隆寺</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 各文化のセクション (天平文化) -->
+        <section id="tempyo" class="color-faded-yellow p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">天平文化 (8世紀: 奈良時代)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="space-y-6">
+                    <!-- 聖武天皇 -->
+                    <div class="flex items-start">
+                        <img src="https://i.postimg.cc/FKByWStS/IMG-5391.jpg" alt="聖武天皇" class="profile-image">
+                        <div class="flex-1 speech-bubble">
+                            <p class="text-gray-700">この時代は、疫病や災害、政治の混乱が相次いでいたんだ。こうした**社会不安を仏教の力で鎮め、国の平和を実現しよう**と考え、私は一大仏教事業を進めたんだ。
+                            私は、**国分寺**と**国分尼寺**を全国に建てるよう命じ、都では**東大寺**の大仏を造立させたよ。この大仏は、私の熱意の結晶だよ。</p>
+                            <p class="text-sm text-gray-500 mt-2">— 聖武天皇</p>
+                        </div>
+                    </div>
+                    <!-- 鑑真 -->
+                    <div class="flex items-start">
+                        <img src="https://i.postimg.cc/kMZ3dYCP/IMG-5384.jpg" alt="鑑真" class="profile-image">
+                        <div class="flex-1 speech-bubble">
+                            <p class="text-gray-700">当時、日本の仏教界では、正式な手続きを経ずに僧侶になる人が増え、戒律が乱れていたんだ。そこで、**正しい仏教の教えと戒律を伝える**ために、私は苦難を乗り越え、6度目の挑戦で来日したんだ。
+                            私は**唐招提寺**の創建に尽力し、正式な授戒（僧侶となる儀式）を行ったよ。私の努力が、日本の仏教の基盤を正すことにつながったんだ。</p>
+                            <p class="text-sm text-gray-500 mt-2">— 鑑真</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 代表的な文化財</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **東大寺**（大仏殿）、**唐招提寺**（金堂）</li>
+                        <li>美術: **東大寺法華堂不空羂索観音像**、**鑑真和上像**</li>
+                        <li>特徴: 奈良時代の都、平城京を中心とし、**唐の最盛期の文化**の影響を強く受けた国際色豊かな文化。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 聖武天皇が仏教の力で国を鎮護するために建てた寺は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">東大寺</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 天平文化の特徴を一つ述べよ。</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">国際色豊か（唐の文化の影響）</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 各文化のセクション (弘仁・貞観文化) -->
+        <section id="konin-jogan" class="color-faded-mint p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">弘仁・貞観文化 (9世紀前半～後半: 平安時代初期)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="flex items-start">
+                    <!-- 空海 -->
+                    <img src="https://i.postimg.cc/SKWNXFyT/IMG-5383.jpg" alt="空海" class="profile-image">
+                    <div class="flex-1 speech-bubble">
+                        <p class="text-gray-700">この時代は、律令制度が崩れ始め、国家鎮護を目的とした**密教**が朝廷の信仰を集めたんだ。
+                        私は唐から持ち帰った**密教**の教えをもとに**真言宗**を開き、**高野山**に金剛峯寺を建てたよ。密教は山岳地帯で修行を行うことが多く、文化財にも**神秘的で力強い**雰囲気が表れているんだ。書家としても有名で、能書家**「三筆」**の一人にも数えられているんだ。</p>
+                        <p class="text-sm text-gray-500 mt-2">— 空海</p>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 代表的な文化財</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **室生寺金堂**、**観心寺**（金堂）</li>
+                        <li>仏像: **一木造り**の仏像（例: 神護寺の薬師如来像、室生寺の釈迦如来像）</li>
+                        <li>特徴: **密教**の影響が強く、仏像は**一木造り**で量感に富み、**素朴で力強い**。**和風**化の始まりも見られる。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 空海が開き、高野山を拠点とした宗派は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">真言宗</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 弘仁・貞観文化の彫刻の特徴的な技法は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">一木造り</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 各文化のセクション (国風文化) -->
+        <section id="kokufu" class="color-faded-lavender p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">国風文化 (10世紀〜11世紀: 平安時代中期)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="space-y-6">
+                    <!-- 紫式部 -->
+                    <div class="flex items-start">
+                        <img src="https://i.postimg.cc/hGm2FMKN/IMG-5379.jpg" alt="紫式部" class="profile-image">
+                        <div class="flex-1 speech-bubble">
+                            <p class="text-gray-700">この時代は、**遣唐使が廃止**され、大陸との交流が途絶えたことで、日本独自の文化が花開いたのよ。また、**摂関政治**の全盛期で、優雅な宮廷生活が送られていたわ。
+                            私が書いた**『源氏物語』**は、その豪華な宮廷生活や人々の心の機微を描いた、世界で初めての長編小説とされ、日本の文学を代表する作品よ。**ひらがな（かな文字）**の普及も、こうした女流文学の隆盛を後押ししたのよ。</p>
+                            <p class="text-sm text-gray-500 mt-2">— 紫式部</p>
+                        </div>
+                    </div>
+                    <!-- 源信 -->
+                    <div class="flex items-start">
+                        <img src="https://i.postimg.cc/027q9GZn/IMG-5392.jpg" alt="源信" class="profile-image">
+                        <div class="flex-1 speech-bubble">
+                            <p class="text-gray-700">貴族たちは優雅な生活を送っていた一方で、末法思想の広がりとともに、**来世への不安**が広まっていたんだ。
+                            私が書いた**『往生要集』**は、極楽往生の方法を説き、**浄土信仰**を庶民にも広めた重要な書物だよ。阿弥陀仏にすがるだけで救われるという教えは、人々の不安な心を癒し、**平等院鳳凰堂**のような建築が生まれるきっかけにもなったんだ。</p>
+                            <p class="text-sm text-gray-500 mt-2">— 源信 (往生要集)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 代表的な文化財</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **平等院鳳凰堂**（藤原頼通建立）</li>
+                        <li>文学: **『源氏物語』** (紫式部)、**『枕草子』** (清少納言)、**『古今和歌集』**</li>
+                        <li>美術: **大和絵**の確立（『源氏物語絵巻』）、**寄木造り**の仏像（定朝）</li>
+                        <li>特徴: **「和風」**が確立し、優雅で繊細な**貴族文化**が頂点に達した。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 国風文化の仏像に用いられた、部品を組み合わせて作る技法は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">寄木造り</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 藤原頼通が建立した、極楽浄土を表現した建築は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">平等院鳳凰堂</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 各文化のセクション (鎌倉時代文化) -->
+        <section id="kamakura" class="color-faded-peach p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">鎌倉時代文化 (12世紀末〜14世紀前半)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="flex items-start">
+                    <!-- 鴨長明 -->
+                    <img src="https://i.postimg.cc/7YxBdgGT/IMG-5386.jpg" alt="鴨長明" class="profile-image">
+                    <div class="flex-1 speech-bubble">
+                        <p class="text-gray-700">この時代は、武士が政治の実権を握り、また戦乱も多く、**無常観（世の移り変わりが激しいこと）**が人々の間に広まったんだ。
+                        私が書いた**『方丈記』**は、そうした世の激しい変化と、俗世間を離れた**「方丈」**の小さな庵で暮らす隠遁生活を描いた随筆だよ。質実剛健な武士の気風や、世の無常を深く見つめる鎌倉文化の特徴を表しているんだ。</p>
+                        <p class="text-sm text-gray-500 mt-2">— 鴨長明</p>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 代表的な文化財</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **東大寺南大門**（大仏様）、**円覚寺舎利殿**（禅宗様）</li>
+                        <li>美術: **運慶・快慶**による写実的な彫刻（東大寺金剛力士像）、**頂相**（肖像画）</li>
+                        <li>特徴: 武士の気風を反映した**質実剛健**さ、**写実的**な表現。新しい**鎌倉新仏教**（浄土宗、浄土真宗、禅宗など）が庶民に広まった。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 鎌倉時代に流行した、写実的な肖像画を何というか？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">頂相（ちんそう）</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 運慶や快慶が制作した力強い仏像の代表例は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">金剛力士像</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 各文化のセクション (室町文化) -->
+        <section id="muromachi" class="color-faded-pink p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-3xl font-bold text-gray-700 mb-6 border-b-2 border-gray-400 pb-2">室町文化 (14世紀〜16世紀: 北山・東山文化)</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 有名人セクション -->
+                <div class="flex items-start">
+                    <!-- 足利義満 -->
+                    <img src="https://i.postimg.cc/L5s1B658/IMG-5388.jpg" alt="足利義満" class="profile-image">
+                    <div class="flex-1 speech-bubble">
+                        <p class="text-gray-700">この時代（北山文化）は、南北朝の合一を果たし、日明貿易（勘合貿易）で国力も充実した頃で、**公家と武家の文化が混じり合う、華やかな雰囲気**が広がっていたんだ。
+                        私は3代将軍として、京都の北山に豪華な**金閣**を建てたよ。これは公家文化と武家文化、そして**宋・元の文化**を融合させた**北山文化**の中心だ。豪華絢爛な文化の象徴なんだ。</p>
+                        <p class="text-sm text-gray-500 mt-2">— 足利義満 (北山文化)</p>
+                    </div>
+                </div>
+                
+                <!-- 文化財セクション -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-600">🏛️ 北山文化 (3代義満: 華やか)</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **金閣**（鹿苑寺）</li>
+                        <li>美術: **水墨画**の流行、**能楽**（観阿弥・世阿弥）の確立。</li>
+                        <li>特徴: 華やかで豪華、**公家・武家・大陸**文化の融合。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-gray-600 pt-4">🏛️ 東山文化 (8代義政: 質素)</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-600">
+                        <li>建築: **銀閣**（慈照寺）</li>
+                        <li>美術: **書院造**の発展、**枯山水**庭園（龍安寺）。</li>
+                        <li>特徴: **侘び・寂び**の精神、質素で幽玄な美意識を重視。</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-red-600 pt-4">一問一答</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 3代将軍足利義満が北山に建てた、豪華な建築は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">金閣（鹿苑寺）</span></p>
+                        </div>
+                        <div class="qa-card" onclick="this.querySelector('.answer-text').classList.toggle('hidden-text')">
+                            <p class="font-medium text-gray-700">Q: 8代将軍足利義政の東山文化で重視された精神は？</p>
+                            <p class="mt-1">A: <span class="answer-text hidden-text">侘び・寂び</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 共通テスト形式クイズセクション -->
+        <section id="quiz" class="color-quiz-green p-6 sm:p-8 rounded-2xl shadow-xl">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-500 pb-2">✏️ 共通テスト形式 総合力チェック</h2>
+            <div id="quiz-container" class="space-y-6">
+                <!-- クイズ問題がJavaScriptによってここに追加されます -->
+            </div>
+            <div id="quiz-result" class="mt-6 text-center text-2xl font-bold text-gray-700 hidden"></div>
+            <button id="quiz-submit" onclick="submitQuiz()" class="mt-6 w-full sm:w-1/2 mx-auto block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-xl transition duration-300 shadow-md">
+                解答をチェックする
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="text-center mt-12 text-gray-500 text-sm">
+        &copy; 文化史学習まとめ
+    </footer>
+
+    <script>
+        // 画像URLが読み込めなかった場合の代替処理
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('.profile-image');
+            images.forEach(img => {
+                img.onerror = function() {
+                    this.style.backgroundColor = '#ccc';
+                    this.style.border = '2px dashed #999';
+                    this.alt = '画像読み込みエラー';
+                    this.src = this.src; // 再試行を避ける
+                };
+            });
+        });
+
+        // ページ内リンクのスムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 共通テスト形式クイズのデータ
+        const quizData = [
+            {
+                question: "次のア～エの文化に関する記述のうち、最も古い時代の文化について述べたものを選びなさい。",
+                options: [
+                    { text: "ア. 藤原頼通が、極楽浄土をイメージした平等院鳳凰堂を建立した。", correct: false, rationale: "これは国風文化（平安中期）の代表的な建築です。" },
+                    { text: "イ. 遣唐使が廃止され、仮名文字が普及し、優雅な女流文学が発展した。", correct: false, rationale: "これは国風文化（平安中期）の特徴です。" },
+                    { text: "ウ. 聖武天皇が国分寺・国分尼寺を建立させ、都では東大寺の大仏が造立された。", correct: true, rationale: "これは天平文化（奈良時代）の記述であり、提示された選択肢の中で最も古い文化です。" },
+                    { text: "エ. 武士の気風を反映し、運慶・快慶による写実的で力強い彫刻が制作された。", correct: false, rationale: "これは鎌倉時代文化の特徴です。" }
+                ],
+                correctAnswerIndex: 2
+            },
+            {
+                question: "飛鳥文化から国風文化までの文化の変遷について、仏像の制作技法の流れとして正しいものを選びなさい。",
+                options: [
+                    { text: "ア. 寄木造り → 一木造り → 塑像・乾漆像", correct: false, rationale: "寄木造りは国風文化、一木造りは弘仁・貞観文化、塑像・乾漆像は天平文化で盛んになりました。" },
+                    { text: "イ. 一木造り → 寄木造り → 塑像・乾漆像", correct: false, rationale: "一木造りは弘仁・貞観文化、寄木造りは国風文化、塑像・乾漆像は天平文化で盛んになりました。" },
+                    { text: "ウ. 塑像・乾漆像 → 一木造り → 寄木造り", correct: true, rationale: "天平文化（塑像・乾漆像）→ 弘仁・貞観文化（一木造り）→ 国風文化（寄木造り）の順に変化しました。" },
+                    { text: "エ. 塑像・乾漆像 → 寄木造り → 一木造り", correct: false, rationale: "寄木造りが一木造りよりも後（国風文化）です。" }
+                ],
+                correctAnswerIndex: 2
+            }
+        ];
+
+        let userSelections = {};
+
+        // クイズをHTMLにレンダリングする関数
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ''; // コンテナをクリア
+
+            quizData.forEach((q, qIndex) => {
+                const qEl = document.createElement('div');
+                qEl.className = 'bg-white p-5 rounded-xl shadow-md border border-gray-200';
+                qEl.innerHTML = `
+                    <p class="font-bold text-lg mb-3 text-blue-700">問${qIndex + 1}</p>
+                    <p class="mb-4 text-gray-800">${q.question}</p>
+                    <div id="options-${qIndex}" class="space-y-2">
+                        <!-- オプションはJSで追加 -->
+                    </div>
+                    <div id="rationale-${qIndex}" class="mt-3 p-3 bg-gray-100 border-l-4 border-gray-400 text-sm text-gray-600 hidden"></div>
+                `;
+                container.appendChild(qEl);
+
+                const optionsContainer = document.getElementById(`options-${qIndex}`);
+                q.options.forEach((option, oIndex) => {
+                    const optionEl = document.createElement('div');
+                    optionEl.className = 'quiz-option';
+                    optionEl.textContent = option.text;
+                    optionEl.setAttribute('data-qindex', qIndex);
+                    optionEl.setAttribute('data-oindex', oIndex);
+                    optionEl.onclick = () => selectOption(qIndex, oIndex);
+                    optionsContainer.appendChild(optionEl);
+                });
+            });
+        }
+
+        // オプションを選択する関数
+        function selectOption(qIndex, oIndex) {
+            // 既に解答チェック後なら選択不可
+            if (document.getElementById('quiz-submit').classList.contains('hidden')) return;
+
+            userSelections[qIndex] = oIndex;
+            
+            // 全てのオプションから 'selected' クラスを削除
+            const options = document.querySelectorAll(`#options-${qIndex} .quiz-option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // 選択されたオプションに 'selected' クラスを追加
+            const selectedOption = document.querySelector(`#options-${qIndex} div[data-oindex='${oIndex}']`);
+            selectedOption.classList.add('selected');
+        }
+
+        // クイズの解答をチェックする関数
+        function submitQuiz() {
+            let correctCount = 0;
+            
+            quizData.forEach((q, qIndex) => {
+                const selectedIndex = userSelections[qIndex];
+                const options = document.querySelectorAll(`#options-${qIndex} .quiz-option`);
+                const rationaleEl = document.getElementById(`rationale-${qIndex}`);
+                
+                // 全てのオプションから以前の結果クラスを削除
+                options.forEach(opt => opt.classList.remove('correct', 'incorrect', 'selected'));
+
+                // 正しい答えと、もしあればユーザーの選択にクラスと解説を追加
+                q.options.forEach((option, oIndex) => {
+                    const optionEl = options[oIndex];
+
+                    // 正しい答えに 'correct' クラスを適用
+                    if (option.correct) {
+                        optionEl.classList.add('correct');
+                    }
+
+                    // ユーザーの選択に 'selected' クラスを適用（選択していた場合）
+                    if (selectedIndex === oIndex) {
+                         optionEl.classList.add('selected');
+                        // 正誤判定
+                        if (option.correct) {
+                            correctCount++;
+                        } else {
+                            optionEl.classList.add('incorrect');
+                        }
+                    } else if (selectedIndex !== undefined && !option.correct && oIndex !== selectedIndex) {
+                        // 選択されなかった不正解の選択肢はそのまま
+                    }
+                });
+
+                // 解説を表示
+                const correctOption = q.options.find(opt => opt.correct);
+                rationaleEl.innerHTML = `
+                    <p class="font-bold mb-1">【解説】</p>
+                    <p>正解は 
+                        <span class="font-semibold text-green-700">${correctOption.text.substring(0, 1)}</span>
+                        です。（${correctOption.rationale}）
+                    </p>
+                `;
+                rationaleEl.classList.remove('hidden');
+            });
+
+            // 結果を表示
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.textContent = `🎉 ${quizData.length}問中 ${correctCount}問正解！`;
+            resultEl.classList.remove('hidden');
+
+            // 提出ボタンを非表示にし、ページをリロードボタンを表示
+            document.getElementById('quiz-submit').textContent = 'もう一度チャレンジする';
+            document.getElementById('quiz-submit').onclick = () => window.location.reload();
+        }
+
+        // ページロード時にクイズを初期化
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
